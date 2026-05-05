@@ -1,0 +1,463 @@
+{
+  "id": "issue-1",
+  "number": 1,
+  "issueText": "第 1 期",
+  "title": "麦田精选",
+  "period": "2026-01-31 ~ 2026-02-28",
+  "stats": [
+    {
+      "label": "总成员 / 活跃成员",
+      "value": "143 / 116"
+    },
+    {
+      "label": "精彩内容",
+      "value": "59"
+    }
+  ],
+  "ranks": [
+    {
+      "rank": 1,
+      "medal": "🥇",
+      "name": "李小麦",
+      "score": "99.6"
+    },
+    {
+      "rank": 2,
+      "medal": "🥈",
+      "name": "Napstablook",
+      "score": "94.7"
+    },
+    {
+      "rank": 3,
+      "medal": "🥉",
+      "name": "cheems",
+      "score": "93.8"
+    },
+    {
+      "rank": 4,
+      "medal": "4",
+      "name": "link",
+      "score": "92.1"
+    },
+    {
+      "rank": 5,
+      "medal": "5",
+      "name": "洧點澜",
+      "score": "91.6"
+    },
+    {
+      "rank": 6,
+      "medal": "6",
+      "name": ".",
+      "score": "91.2"
+    },
+    {
+      "rank": 7,
+      "medal": "7",
+      "name": "leo",
+      "score": "90.8"
+    },
+    {
+      "rank": 8,
+      "medal": "8",
+      "name": "e.",
+      "score": "90.0"
+    },
+    {
+      "rank": 9,
+      "medal": "9",
+      "name": "kv_chiu",
+      "score": "90.0"
+    },
+    {
+      "rank": 10,
+      "medal": "10",
+      "name": "β",
+      "score": "89.8"
+    }
+  ],
+  "topics": [
+    {
+      "name": "公众号文章",
+      "color": "#3b82f6",
+      "items": [
+        {
+          "type": "text",
+          "title": "《每位前端同学都值得拥有自己的 Design To Code Agent Workflow》",
+          "author": "@欲忘我",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《【2025年终特辑】当 AI 开始写代码，我们在干什么？》",
+          "author": "@β",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Claude Code 从 0 到 1 全攻略：MCP / SubAgent / Agent Skill / Hook / 图片 / 上下文处理/ 后台任务》",
+          "author": "@Ming",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《OpenAI Codex 0.105.0：按住空格键，对着终端说话就能写代码》",
+          "author": "@查干湖胖头鱼",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《我们再也回不去了：AI 围城下的技术生态现实》",
+          "author": "@H",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Axios曝高危漏洞，可致Node.js服务崩溃》",
+          "author": "@cheems",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《OpenClaw + Claude Code 超强教程：一个人就能搭建完整的开发团队！》",
+          "author": "@delolemo",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《科技爱好者周刊#384：为什么软件股下跌》",
+          "author": "@凯心",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《微软 GitHub 集成 Claude 和 Codex AI 编程智能体》",
+          "author": "@...",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Claude Code 没有秘密！价值 3000 万美金的 400 行代码》",
+          "author": "@kalin",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《分享一下我的技术转型之路从纯前端到 AI 全栈》",
+          "author": "@JShenry",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《从 OpenSpec 到 DevMind：我给 AI 补了个脑子》",
+          "author": "@e.",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《一个 Markdown 文件搞定 issue 分拣、文档更新和 CI 排查：GitHub Agentic Workflows 试用》",
+          "author": "@Kyle.",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《【闪客】名词诈骗！一口气拆穿Skill/MCP/RAG/Agent/OpenClaw底层逻辑》",
+          "author": "@望舒",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《为什么我会感觉vibe coding让程序员越来越浮躁了？》",
+          "author": "@望舒",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《OpenClaw 爆火后，LEONIS 给它泼了一盆冷水》",
+          "author": "@颜竹",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《万字长文：为什么你Vibe Coding出的是一堆屎山，以及如何不再写屎山》",
+          "author": "@颜竹",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Agent Skill 从使用到原理，一次讲清》",
+          "author": "@颜竹",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《别再谈提效了：AI 时代的开发范式本质变了》",
+          "author": "@小七",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《九年前，有两个人替我们提前经历了AI焦虑》",
+          "author": "@小七",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "name": "精选分享",
+      "color": "#f59e0b",
+      "items": [
+        {
+          "type": "text",
+          "title": "JetBrains2025年AI相关统计报告",
+          "author": "@9527",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "react-fetching-data 教程",
+          "author": "@leo",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "Build your own RSC Framework",
+          "author": "@leo",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "Claude Code 的最佳实践",
+          "author": "@李小麦",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "抖音博主分享的AI学习资料",
+          "author": "@洧點澜",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "name": "GitHub 项目",
+      "color": "#10b981",
+      "items": [
+        {
+          "type": "text",
+          "title": "Google Gemini & AI Studio 全能增强插件",
+          "author": "@β",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "微信数据分析项目",
+          "author": "@cheems",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "前端 JS 挑战练习项目",
+          "author": "@何须湫",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "tambo AI 开源项目仓库",
+          "author": "@leo",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "自动爬取热点一键发小红书的项目",
+          "author": "@Napstablook",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "通过 Telegram 远程控制 OpenCode TUI",
+          "author": "@Napstablook",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "企业级 LLM 网关",
+          "author": "@Napstablook",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "NanoBanana学术专供版AI工具",
+          "author": "@Napstablook",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "开源 Coding Agent",
+          "author": "@李小麦",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "Claude 记忆相关工具仓库",
+          "author": "@e.",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "Compound 工程插件仓库",
+          "author": "@e.",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "ClaudeCode 的 Superpowers工具",
+          "author": "@Zer_8",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "Vercel 推出的 agent-skills工具仓库",
+          "author": "@Zer_8",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "基于推理的 RAG 项目",
+          "author": "@YaeZed",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "CLI 版网易云音乐客户端",
+          "author": "@一束未名",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "bilibili API收集项目",
+          "author": "@洧點澜",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "Antigravity 管理工具",
+          "author": "@洧點澜",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "上市公司财报 AI 分析工具",
+          "author": "@iniFeng",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "name": "原创心得",
+      "color": "#ef4444",
+      "items": [
+        {
+          "type": "insight",
+          "title": "用openai和anthropic最新模型，云端成本和效果都优于本地堆算力",
+          "author": "@kv_chiu",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "国内vue岗位基数仍大，技术深挖比react浅尝更有竞争力",
+          "author": "@欲忘我",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "找一个好用的AI就好，别掉入效率陷阱",
+          "author": "@β",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "小公司基础设施常依赖开源和历史部署，接手时先补齐可维护性",
+          "author": "@β",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "云端部署先跑通，再接入官方支持的 IM 机器人，手动流程更稳妥",
+          "author": "@Ming",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "Typeless 在 CLI 的按住说话交互，本质是输入范式升级，不只是语音工具",
+          "author": "@查干湖胖头鱼",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "RAG 徒增复杂度时，问题通常在相似性与相关性建模没有解决",
+          "author": "@好好好",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "前端只会做管理系统不够，必须补齐工程深度或业务场景能力",
+          "author": "@cheems",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "不要让AI替你做判断，方案选择能力才是人类开发者的核心门槛",
+          "author": "@Blur",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "双非找AI岗时，大厂门槛高，小厂更看实现与落地能力而非八股",
+          "author": "@Napstablook",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "opus开发快、codex更稳，组合使用能平衡效率与可靠性",
+          "author": "@Napstablook",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "非共识思维是AI时代的重要护城河，最终仍回到个人思维方式",
+          "author": "@李小麦",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "提需求是在训练信息整合、结构化与表达，会提需求就是关键能力",
+          "author": "@李小麦",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "前端不补AI应用能力会迅速失去竞争力",
+          "author": "@夜色",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "真正分水岭是把Agent当基础设施设计，前置上下文、记忆、能力封装和触发机制",
+          "author": "@小七",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "OpenSpec是工程级长期契约，Kiro spec更偏执行期规划，二者不是同层替代关系",
+          "author": "@小七",
+          "url": ""
+        }
+      ]
+    }
+  ],
+  "image": "assets/issue-1.png",
+  "sourceHtml": "assets/issue-1-source.html",
+  "itemCount": 59,
+  "topicCount": 4
+}

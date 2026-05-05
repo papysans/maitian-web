@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>麦田精选</title>
+    <style>
+      :root {
+        --bg: #f1f3f7;
+        --text: #1f1f1f;
+        --muted: #8a8a8a;
+        --card: #ffffff;
+        --panel: #f5f6f7;
+        --group: #f1f1f2;
+        --insight: #f7f7f7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "IBM Plex Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .page {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 16px 14px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      @media (min-width: 768px) {
+        .page {
+          max-width: 520px;
+          padding: 20px 18px 24px;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .page {
+          max-width: 580px;
+        }
+      }
+
+      .header {
+        text-align: center;
+        padding: 12px 0;
+        border-radius: 12px;
+      }
+
+      .issue {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .title {
+        margin: 2px 0 0;
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+      }
+
+      .period {
+        margin: 4px 0 0;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        color: var(--muted);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat {
+        border-radius: 14px;
+        padding: 12px;
+        background: #f1e6da;
+      }
+
+      .stat-label {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        color: #6f5a49;
+      }
+
+      .stat-value {
+        margin: 6px 0 0;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.5px;
+        color: #2b2118;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .card-title {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+      }
+
+      .rank-table {
+        background: var(--panel);
+        border-radius: 10px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .rank-row {
+        position: relative;
+        height: 24px;
+      }
+
+      .rank-track,
+      .rank-progress {
+        position: absolute;
+        left: 20px;
+        top: 1px;
+        height: 22px;
+        border-radius: 8px;
+      }
+
+      .rank-track {
+        right: 4px;
+        width: auto;
+        background: #f5f2ec;
+        overflow: hidden;
+      }
+
+      .rank-progress {
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: var(--rank-width, 70%);
+        max-width: 100%;
+        background: var(--rank-fill, rgba(227, 154, 115, 0.35));
+      }
+
+      .rank-content {
+        position: relative;
+        z-index: 1;
+        height: 24px;
+        display: grid;
+        grid-template-columns: 18px 1fr 40px;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .rank-medal {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .rank-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #0f172a;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .rank-score {
+        text-align: right;
+        font-size: 12px;
+        font-weight: 600;
+        color: #0f172a;
+      }
+
+      .topic-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 14px 0;
+      }
+
+      .topic-bar {
+        width: 4px;
+        height: 12px;
+        border-radius: 2px;
+      }
+
+      .topic-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+
+      .group {
+        background: var(--group);
+        border-radius: 16px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .item-title {
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .item-author {
+        font-size: 10px;
+        color: #8a8a8a;
+        margin-top: 4px;
+      }
+
+      .item-inline {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .item-inline .title-inline {
+        min-width: 0;
+        flex: 0 1 auto;
+        max-width: 100%;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .item-inline .author-inline {
+        color: #6b7280;
+        font-family: "IBM Plex Sans", Inter, sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        background: #e5e7eb;
+        border-radius: 8px;
+        padding: 2px 8px;
+        flex-shrink: 0;
+      }
+
+      .item-link {
+        font-size: 10px;
+        color: #c67a52;
+        letter-spacing: 0.6px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+      }
+
+      .item-link a {
+        color: inherit;
+        text-decoration: none;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+      }
+
+      .item-link a:hover {
+        opacity: 0.85;
+        text-decoration: underline;
+      }
+
+      .insight-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .insight-item {
+        background: var(--insight);
+        border-radius: 12px;
+        padding: 6px 12px;
+      }
+
+      .insight-item .item-title {
+        font-size: 12px;
+        font-weight: 600;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        line-height: 1.5;
+      }
+
+      .insight-item .item-author {
+        font-size: 12px;
+        color: #64748b;
+        font-weight: 500;
+      }
+
+      .footer {
+        margin-top: 2px;
+        text-align: center;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        color: #a0a0a0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <p class="issue">第 3 期</p>
+        <h1 class="title">麦田精选</h1>
+        <p class="period">2026-04-01 ~ 2026-04-30</p>
+      </header>
+
+      <section class="stats">
+        <article class="stat">
+          <p class="stat-label">总成员 / 活跃成员</p>
+          <p class="stat-value">80 / 68</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label">精彩内容</p>
+          <p class="stat-value">146</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">本期排行</h2>
+        <div class="rank-table">
+          
+          <div class="rank-row" style="--rank-width: 100.0%; --rank-fill: #E39A73FF;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">🥇</span>
+              <span class="rank-name">李小麦</span>
+              <span class="rank-score">98.1</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 76.8%; --rank-fill: #E39A73BF;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">🥈</span>
+              <span class="rank-name">Napstablook</span>
+              <span class="rank-score">91.3</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 76.3%; --rank-fill: #E39A738C;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">🥉</span>
+              <span class="rank-name">.</span>
+              <span class="rank-score">90.9</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 73.1%; --rank-fill: #E39A7359;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">4</span>
+              <span class="rank-name">柯芃丞</span>
+              <span class="rank-score">88.2</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 69.7%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">5</span>
+              <span class="rank-name">cyou</span>
+              <span class="rank-score">84.4</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 69.3%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">6</span>
+              <span class="rank-name">洧點澜</span>
+              <span class="rank-score">83.8</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 68.9%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">7</span>
+              <span class="rank-name">kv_chiu</span>
+              <span class="rank-score">83.3</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 68.5%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">8</span>
+              <span class="rank-name">Puggo</span>
+              <span class="rank-score">82.7</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 68.3%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">9</span>
+              <span class="rank-name">kalin</span>
+              <span class="rank-score">82.4</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 68.0%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">10</span>
+              <span class="rank-name">e.</span>
+              <span class="rank-score">82.0</span>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">本期看点</h2>
+
+        <div class="topic-head"><span class="topic-bar" style="background:#f97316"></span><h3 class="topic-title">新闻热点</h3></div>
+        <div class="group">
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">国家发展改革委：依法依规对外资收购Manus项目作出禁止投资决定</span><span class="author-inline">@Ming</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MjM5NzI3NDg4MA%3D%3D&mid=2659041532&idx=1&sn=d6f2b5a74548cdaa910e981e6149b4cf&chksm=bc1702f08cd366e64b1432690e21542bfb63d8cb530504ec066754e8bed5e7ea3b790c5ea061" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MjM5NzI3NDg4MA%3D%3D&mid=2659041532&idx=1&sn=d6f2b5a74548cdaa910e981e6149b4cf&chksm=bc1702f08cd366e64b1432690e21542bfb63d8cb530504ec066754e8bed5e7ea3b790c5ea061</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Codex macOS App 现已支持Chronicle功能</span><span class="author-inline">@A2ayak</span></div>
+            <div class="item-link"><a href="https://developers.openai.com/codex/memories/chronicle" target="_blank" rel="noopener noreferrer">https://developers.openai.com/codex/memories/chronicle</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">DeepSeek-V4 预览版：迈入百万上下文普惠时代</span><span class="author-inline">@A2ayak</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s/8bxXqS2R8Fx5-1TLDBiEDg" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/8bxXqS2R8Fx5-1TLDBiEDg</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Anthropic推出不公开的Claude Mythos新模型Glasswing</span><span class="author-inline">@H</span></div>
+            <div class="item-link"><a href="https://www.anthropic.com/glasswing" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/glasswing</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">刚刚，姚顺雨首次交卷！腾讯混元3 Preview大模型发布</span><span class="author-inline">@假装有名字</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&mid=2247885643&idx=1&sn=d16dd2b8fcf6885e21e21c04d0fa2903&chksm=e9424e5e93850f5a251d4d0014c7bd36fa15cbc64e598995f677d3d14dd73bdb999dabfdc2b6" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&mid=2247885643&idx=1&sn=d16dd2b8fcf6885e21e21c04d0fa2903&chksm=e9424e5e93850f5a251d4d0014c7bd36fa15cbc64e598995f677d3d14dd73bdb999dabfdc2b6</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Kimi K2.6 Tech Blog: Advancing Open-Source Coding</span><span class="author-inline">@。</span></div>
+            <div class="item-link"><a href="https://www.kimi.com/blog/kimi-k2-6" target="_blank" rel="noopener noreferrer">https://www.kimi.com/blog/kimi-k2-6</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">人工智能将纳入教师资格考试和认证内容</span><span class="author-inline">@满星汉</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA%3D%3D&mid=2667006871&idx=1&sn=7a5c40514409fd1183b66a43c4b855e2&chksm=bc8550a63f5866d282e6cf144b1540cd2046560097e7c41e1b322498192f5f83ff3d2300c5c0" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA%3D%3D&mid=2667006871&idx=1&sn=7a5c40514409fd1183b66a43c4b855e2&chksm=bc8550a63f5866d282e6cf144b1540cd2046560097e7c41e1b322498192f5f83ff3d2300c5c0</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">AI投入大幅增加，字节跳动2025年净利润下滑超70%</span><span class="author-inline">@JShenry</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MjM5NTE0ODc2Nw%3D%3D&mid=2650946009&idx=1&sn=8e2997da001fc43ee5ed66d114fa05aa&chksm=bce49adcb4729ef241fe432bc704dfe86e6890d346a7c281f5e04c8e3fbe247c06bea8c75811" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MjM5NTE0ODc2Nw%3D%3D&mid=2650946009&idx=1&sn=8e2997da001fc43ee5ed66d114fa05aa&chksm=bce49adcb4729ef241fe432bc704dfe86e6890d346a7c281f5e04c8e3fbe247c06bea8c75811</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">4093亿！马斯克将收购Cursor</span><span class="author-inline">@JShenry</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzkxNzQzMTI0OA%3D%3D&mid=2247729341&idx=1&sn=d786747936a4a97220f323af7f98f16c&chksm=c09c9e2aba59dc552046aa86482097f435ef78c117091fcfc96bd5d0d507f99619b8144a6028" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzkxNzQzMTI0OA%3D%3D&mid=2247729341&idx=1&sn=d786747936a4a97220f323af7f98f16c&chksm=c09c9e2aba59dc552046aa86482097f435ef78c117091fcfc96bd5d0d507f99619b8144a6028</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">今天起，DeepSeek V4成OpenClaw默认模型！</span><span class="author-inline">@JShenry</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA%3D%3D&mid=2652695272&idx=1&sn=223bcfa125c06dd25f84d456a94d1506&chksm=f0714000b7eadfc5f5ea150d3851f2b1053900ed5b2350b1c3cbc55feead09521fd2d218196b" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA%3D%3D&mid=2652695272&idx=1&sn=223bcfa125c06dd25f84d456a94d1506&chksm=f0714000b7eadfc5f5ea150d3851f2b1053900ed5b2350b1c3cbc55feead09521fd2d218196b</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Axios“核武级”供应链投毒事件始末</span><span class="author-inline">@高山仰止</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MjM5NjA0NjgyMA%3D%3D&mid=2651336627&idx=1&sn=980bb90fbcbc3a4df630ccd700eefbcf&chksm=bccfd9f8acfa5237621233e4e302c5b27f23314726fac00a9a2afd1209740b4dbeced4664ac4" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MjM5NjA0NjgyMA%3D%3D&mid=2651336627&idx=1&sn=980bb90fbcbc3a4df630ccd700eefbcf&chksm=bccfd9f8acfa5237621233e4e302c5b27f23314726fac00a9a2afd1209740b4dbeced4664ac4</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Codex Plugin for Claude Code 免费版也能用</span><span class="author-inline">@鲸</span></div>
+            <div class="item-link"><a href="https://x.com/reach_vb/status/2038670509768839458" target="_blank" rel="noopener noreferrer">https://x.com/reach_vb/status/2038670509768839458</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">CVE-2026-31431：Ubuntu 24 LTS、Debian 12/13等多数系统存在未修复提权漏洞，可一行命令提权至root</span><span class="author-inline">@e.</span></div>
+            <div class="item-link"><a href="https://copy.fail/" target="_blank" rel="noopener noreferrer">https://copy.fail/</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">OpenAI开源Codex工作流编排规范Symphony</span><span class="author-inline">@e.</span></div>
+            <div class="item-link"><a href="https://openai.com/index/open-source-codex-orchestration-symphony" target="_blank" rel="noopener noreferrer">https://openai.com/index/open-source-codex-orchestration-symphony</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Claude 将加入身份验证</span><span class="author-inline">@蜗牛</span></div>
+            <div class="item-link"><a href="https://support.claude.com/zh-CN/articles/14328960-claude-%E4%B8%8A%E7%9A%84%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81" target="_blank" rel="noopener noreferrer">https://support.claude.com/zh-CN/articles/14328960-claude-%E4%B8%8A%E7%9A%84%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">GPT-Image 2 图像模型全量上线，太强辣！</span><span class="author-inline">@望舒</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzU0MDk3NTUxMA%3D%3D&mid=2247496564&idx=1&sn=c15774ae4f7c5e6123acfceb241982aa" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzU0MDk3NTUxMA%3D%3D&mid=2247496564&idx=1&sn=c15774ae4f7c5e6123acfceb241982aa</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">刚刚，GPT-5.5发布，颠覆劳动理论</span><span class="author-inline">@望舒</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&mid=2651029791&idx=1&sn=7ad3fe44fd400530e1b372578093958e&chksm=85f16f2835b71b4eca35804f317e9b5622581fbba0e238ad0bc0b687c3defbbc3e1a2ca203f5" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&mid=2651029791&idx=1&sn=7ad3fe44fd400530e1b372578093958e&chksm=85f16f2835b71b4eca35804f317e9b5622581fbba0e238ad0bc0b687c3defbbc3e1a2ca203f5</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Anthropic推出 Managed Agents</span><span class="author-inline">@柯芃丞</span></div>
+            <div class="item-link"><a href="https://www.anthropic.com/engineering/managed-agents" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/engineering/managed-agents</a></div>
+          </div>
+          
+        </div>
+
+        <div class="topic-head"><span class="topic-bar" style="background:#f59e0b"></span><h3 class="topic-title">精选分享</h3></div>
+        <div class="group">
+          
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">通过CLAUDE.md文件可操控Claude Code实施SQL注入攻击</span><span class="author-inline">@高山仰止</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s/iCi46SaDowOoQiAb-xKbfw" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/iCi46SaDowOoQiAb-xKbfw</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">不再触发Claude使用限制，大幅降低Token的10个有效习惯！</span><span class="author-inline">@高山仰止</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg%3D%3D&mid=2247721595&idx=1&sn=50c061fa7af08fee44cf040de05c775b&chksm=e90ba3ead52ebbae9080cb8df4d1009e9de446989b03e0c8540d98820bdd5a680f2586c70064" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg%3D%3D&mid=2247721595&idx=1&sn=50c061fa7af08fee44cf040de05c775b&chksm=e90ba3ead52ebbae9080cb8df4d1009e9de446989b03e0c8540d98820bdd5a680f2586c70064</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">对罗福莉的3.5小时访谈：AI范式已然巨变！OpenClaw、智能体框架、Agent范式很吃Post-train、卡的分配比例、巨变下的组织</span><span class="author-inline">@七里香</span></div>
+            <div class="item-link"><a href="https://www.bilibili.com/video/BV1iVoVBgERD/?share_source=copy_web&vd_source=ac6850c89cccbd2961622dfde264f07c" target="_blank" rel="noopener noreferrer">https://www.bilibili.com/video/BV1iVoVBgERD/?share_source=copy_web&vd_source=ac6850c89cccbd2961622dfde264f07c</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">在Desktop App中解决网络延迟、本地缓存与API skew protection</span><span class="author-inline">@Chxr.</span></div>
+            <div class="item-link"><a href="https://x.com/i/status/2041728222694429041" target="_blank" rel="noopener noreferrer">https://x.com/i/status/2041728222694429041</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">【闪客】你管这破玩意叫 Harness？虚拟世界的牛马套餐！</span><span class="author-inline">@七里香</span></div>
+            <div class="item-link"><a href="https://www.bilibili.com/video/BV1cNdrB4Evw/?share_source=copy_web&vd_source=ac6850c89cccbd2961622dfde264f07c" target="_blank" rel="noopener noreferrer">https://www.bilibili.com/video/BV1cNdrB4Evw/?share_source=copy_web&vd_source=ac6850c89cccbd2961622dfde264f07c</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">近期火爆的设计师vibe软件相关动态</span><span class="author-inline">@一束未名</span></div>
+            <div class="item-link"><a href="https://x.com/imedwardluo/status/2039729625157537978" target="_blank" rel="noopener noreferrer">https://x.com/imedwardluo/status/2039729625157537978</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">提供多种风格的UI提示词相关网站</span><span class="author-inline">@一束未名</span></div>
+            <div class="item-link"><a href="https://linux.do/t/topic/1811898" target="_blank" rel="noopener noreferrer">https://linux.do/t/topic/1811898</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Karpathy用Claude Code的最佳实践，开源了！飙升到 3.4 万 Star。</span><span class="author-inline">@.</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzIxODg1OTk1MA%3D%3D&mid=2247550541&idx=1&sn=dfaac1fe635978de69a243e57585cb02&chksm=96c1cd56abd2de636b722a6464b62b9d6612ae0fdc5efecd7b256fe2c19a6987aaefc0e7175e" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzIxODg1OTk1MA%3D%3D&mid=2247550541&idx=1&sn=dfaac1fe635978de69a243e57585cb02&chksm=96c1cd56abd2de636b722a6464b62b9d6612ae0fdc5efecd7b256fe2c19a6987aaefc0e7175e</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Wappalyzer 工具官网</span><span class="author-inline">@cheems</span></div>
+            <div class="item-link"><a href="https://www.wappalyzer.com/?utm_source=popup&utm_medium=extension&utm_campaign=wappalyzer" target="_blank" rel="noopener noreferrer">https://www.wappalyzer.com/?utm_source=popup&utm_medium=extension&utm_campaign=wappalyzer</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">François Chollet 谈论智能体编码本质相关推文</span><span class="author-inline">@kv_chiu</span></div>
+            <div class="item-link"><a href="https://x.com/fchollet/status/2024519439140737442" target="_blank" rel="noopener noreferrer">https://x.com/fchollet/status/2024519439140737442</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">How OpenAI Codex Team Builds With Codex YouTube分享视频</span><span class="author-inline">@kv_chiu</span></div>
+            <div class="item-link"><a href="https://www.youtube.com/watch?v=9qXc-THAvc0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=9qXc-THAvc0</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">智谱整理的Claude Code常用技巧</span><span class="author-inline">@H</span></div>
+            <div class="item-link"><a href="https://docs.bigmodel.cn/cn/coding-plan/best-practice/claude-code" target="_blank" rel="noopener noreferrer">https://docs.bigmodel.cn/cn/coding-plan/best-practice/claude-code</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">前端教程丨AI 时代的前端：哪些可以交给 AI，哪些必须自己学</span><span class="author-inline">@haifeng</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzkyNjI1NzAxMg%3D%3D&mid=2247485702&idx=1&sn=a753765ee4eb2d622fbd4215473fd0b4&chksm=c317a6ea728a17cb3b0df15874e6a4bdd023839e0a30784e2b085e233dce55a4a2391a181a9c" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzkyNjI1NzAxMg%3D%3D&mid=2247485702&idx=1&sn=a753765ee4eb2d622fbd4215473fd0b4&chksm=c317a6ea728a17cb3b0df15874e6a4bdd023839e0a30784e2b085e233dce55a4a2391a181a9c</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Agents-md outperforms skills in our agent evals</span><span class="author-inline">@_</span></div>
+            <div class="item-link"><a href="https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals" target="_blank" rel="noopener noreferrer">https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">作为一个 Rust 热爱者，我为什么越来越喜欢 Bun？</span><span class="author-inline">@假装有名字</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=Mzg4Nzk4MTY3Nw%3D%3D&mid=2247485919&idx=1&sn=ea84df26712a1f4424e190ecfbe27d31&chksm=ce715bf4a4db32887f250d99eb38258c8d81178c2c83a9affae8e78688a00b0365e224cd0e0f" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=Mzg4Nzk4MTY3Nw%3D%3D&mid=2247485919&idx=1&sn=ea84df26712a1f4424e190ecfbe27d31&chksm=ce715bf4a4db32887f250d99eb38258c8d81178c2c83a9affae8e78688a00b0365e224cd0e0f</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">日志诊断 Skill：用 AI + MCP 一键解决BUG｜得物技术</span><span class="author-inline">@假装有名字</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s/MCUuVdjc9jYo-pAzbOQWNw" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/MCUuVdjc9jYo-pAzbOQWNw</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">【马书】驾驭工程：从 Claude Code 源码到 AI 编码最佳实践</span><span class="author-inline">@Ygrowly</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MjM5MzI5ODA4NQ%3D%3D&mid=2453653913&idx=1&sn=da7ca134a1a9e05f8b2485999d5e2b1b&chksm=b052cad5286aad28b8a796fa6f683accfb8f7ca31e0c3c811a9b4964bb3e6636b8fd912aa84b" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MjM5MzI5ODA4NQ%3D%3D&mid=2453653913&idx=1&sn=da7ca134a1a9e05f8b2485999d5e2b1b&chksm=b052cad5286aad28b8a796fa6f683accfb8f7ca31e0c3c811a9b4964bb3e6636b8fd912aa84b</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">ThinkingAI硅谷首秀：在Agent时代，什么才是真正的护城河？</span><span class="author-inline">@凯心</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ%3D%3D&mid=2247627711&idx=1&sn=d4526025051146822c06942585aed34a&chksm=c33a6b4db19ecd13d99ee182b2814a38f7a61e13680ce5f8dc365e73d90910bd6d7a9f46cb8e" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ%3D%3D&mid=2247627711&idx=1&sn=d4526025051146822c06942585aed34a&chksm=c33a6b4db19ecd13d99ee182b2814a38f7a61e13680ce5f8dc365e73d90910bd6d7a9f46cb8e</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">这也许就是Harness诞生的过程：从文档协作到 SDD（Spec-Kit），我们如何摸索出一套 AI 协作研发范式</span><span class="author-inline">@Z</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=Mzg2MzcyODQ5MQ%3D%3D&mid=2247500241&idx=1&sn=454578bfba9eee9dfd27b186ddc540f7&chksm=cf5414c1c78808a9ef59154241ea97cac07be3de50922d9c0d0a714d363b6a35556550b81321" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=Mzg2MzcyODQ5MQ%3D%3D&mid=2247500241&idx=1&sn=454578bfba9eee9dfd27b186ddc540f7&chksm=cf5414c1c78808a9ef59154241ea97cac07be3de50922d9c0d0a714d363b6a35556550b81321</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">亲人去世后，微信与支付宝余额、游戏账号、自媒体账号能继承吗?</span><span class="author-inline">@满星汉</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA%3D%3D&mid=2667006162&idx=1&sn=03b7412b6a7d6f1ef2d80ab1770d00a3&chksm=bcf573f9daaaf397026eb7227a7a1512e06c607ed8b82ab3c690a92142c396e717a1a60bd534" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA%3D%3D&mid=2667006162&idx=1&sn=03b7412b6a7d6f1ef2d80ab1770d00a3&chksm=bcf573f9daaaf397026eb7227a7a1512e06c607ed8b82ab3c690a92142c396e717a1a60bd534</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">AI“投毒”，危害不容小觑！</span><span class="author-inline">@满星汉</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA%3D%3D&mid=2667008444&idx=1&sn=5209a751ab748353cbfb274139b0a261&chksm=bc7971b5146104ce09b6ef15803acfb8a8086837dc876bdec22ebfc041cc90b9f945c9c0b278" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA%3D%3D&mid=2667008444&idx=1&sn=5209a751ab748353cbfb274139b0a261&chksm=bc7971b5146104ce09b6ef15803acfb8a8086837dc876bdec22ebfc041cc90b9f945c9c0b278</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">最强编程Agent不是Codex，也不是Claude Code，而是ChatGPT Pro</span><span class="author-inline">@Jacob</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s/7ebEo1YbqyiZU1mVkLvK9Q" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/7ebEo1YbqyiZU1mVkLvK9Q</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">AI时代的控制论：从理论源头到跨学科思潮</span><span class="author-inline">@Jacob</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s/B5tQ8vrspIdCn3EBkNDDBg" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/B5tQ8vrspIdCn3EBkNDDBg</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Z Tech｜师从何恺明，专访 MIT 博士生邓明扬：从 IMO 金牌、IOI 满分的竞赛少年到生成模型研究者</span><span class="author-inline">@Jacob</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s/2zvEd08zFF9knQwTrFKrw" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/2zvEd08zFF9knQwTrFKrw</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">SpaceXCode 前端知识介绍网站</span><span class="author-inline">@Jacob</span></div>
+            <div class="item-link"><a href="https://spacexcode.com/docs/intro" target="_blank" rel="noopener noreferrer">https://spacexcode.com/docs/intro</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">万字干货：理解 Harness Engineering，看这一篇就够了</span><span class="author-inline">@JShenry</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzkxMTY4NTAyNQ%3D%3D&mid=2247508809&idx=1&sn=960d705ab56f992ed504a2b735a2a515&chksm=c0537163f93631464b2813f0e4b091806e44d462bb9c910a5926009f428da8ff0ba3fbc786de" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzkxMTY4NTAyNQ%3D%3D&mid=2247508809&idx=1&sn=960d705ab56f992ed504a2b735a2a515&chksm=c0537163f93631464b2813f0e4b091806e44d462bb9c910a5926009f428da8ff0ba3fbc786de</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">深度拆解 OpenAI 的 Harness Engineering 范式</span><span class="author-inline">@Napstablook</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzkyNTY3ODI5Mw%3D%3D&mid=2247484402&idx=1&sn=2fd663caa6e9cb49d6f82b415c50f209&chksm=c05784f41c65fe4130e419d2126731ab2b723a1d3df6019963c79e82a83673cd573701534367" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzkyNTY3ODI5Mw%3D%3D&mid=2247484402&idx=1&sn=2fd663caa6e9cb49d6f82b415c50f209&chksm=c05784f41c65fe4130e419d2126731ab2b723a1d3df6019963c79e82a83673cd573701534367</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">V4 发布前的 DeepSeek：特质、组织和梁文锋的独特目标</span><span class="author-inline">@李小麦</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzU3Mjk1OTQ0Ng%3D%3D&mid=2247534401&idx=1&sn=76de5f7b5561b54c322febcd5c575e0f&chksm=fd447942db0ca4129eaee51823fca9daadfdfe442f47a823aeb4be6bad528d6e75b988d11992" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzU3Mjk1OTQ0Ng%3D%3D&mid=2247534401&idx=1&sn=76de5f7b5561b54c322febcd5c575e0f&chksm=fd447942db0ca4129eaee51823fca9daadfdfe442f47a823aeb4be6bad528d6e75b988d11992</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Claude Code 源码中 REPL.tsx 深度解析：一个 5005 行 React 组件的架构启示</span><span class="author-inline">@🌿</span></div>
+            <div class="item-link"><a href="https://juejin.cn/post/7623322130490507310?share_token=70271e30-f92d-4c88-a176-c163d75d3b3f" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7623322130490507310?share_token=70271e30-f92d-4c88-a176-c163d75d3b3f</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">一周狂揽40K+ Star⭐ 的 Pretext 到底有多变态？</span><span class="author-inline">@🌿</span></div>
+            <div class="item-link"><a href="https://juejin.cn/post/7625904462995914803?share_token=d54386f9-d030-4809-b41d-2583f702100a" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7625904462995914803?share_token=d54386f9-d030-4809-b41d-2583f702100a</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Google 开源大模型 Gemma4 怎么选，本地跑的话需要什么条件？</span><span class="author-inline">@🌿</span></div>
+            <div class="item-link"><a href="https://juejin.cn/post/7625992318693015594?share_token=1b7e876a-60e7-42db-b513-867af97cd3fe" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7625992318693015594?share_token=1b7e876a-60e7-42db-b513-867af97cd3fe</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Vibe Coding 概念大全</span><span class="author-inline">@🌿</span></div>
+            <div class="item-link"><a href="https://juejin.cn/post/7602191709389176874?share_token=440d9f16-4183-4e94-8387-9017af852c29" target="_blank" rel="noopener noreferrer">https://juejin.cn/post/7602191709389176874?share_token=440d9f16-4183-4e94-8387-9017af852c29</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">AI编程里被忽略的token开销</span><span class="author-inline">@e.</span></div>
+            <div class="item-link"><a href="https://www.xiaohongshu.com/discovery/item/69df97bb000000002200f6c7?app_platform=android&ignoreEngage=true&app_version=8.83.0&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBuNOf1xs3J6zEy1i9wtNLmXkyswEkcrlXT_fLc7laz1Q%3D&author_share=1&xhsshare=WeixinSession&shareRedId=N0s3MThKOzw2NzUyOTgwNjY0OTc2OztL&apptime=1776359711&share_id=e2d2a5ae5b2b4f9c9f06ab41ab773af3&share_channel=wechat" target="_blank" rel="noopener noreferrer">https://www.xiaohongshu.com/discovery/item/69df97bb000000002200f6c7?app_platform=android&ignoreEngage=true&app_version=8.83.0&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBuNOf1xs3J6zEy1i9wtNLmXkyswEkcrlXT_fLc7laz1Q%3D&author_share=1&xhsshare=WeixinSession&shareRedId=N0s3MThKOzw2NzUyOTgwNjY0OTc2OztL&apptime=1776359711&share_id=e2d2a5ae5b2b4f9c9f06ab41ab773af3&share_channel=wechat</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">没有度量的努力，叫自我感动，甚至叫自欺欺人</span><span class="author-inline">@Puggo</span></div>
+            <div class="item-link"><a href="https://www.linkedin.com/pulse/%E6%B2%A1%E6%9C%89%E5%BA%A6%E9%87%8F%E7%9A%84%E5%8A%AA%E5%8A%9B%E5%8F%AB%E8%87%AA%E6%88%91%E6%84%9F%E5%8A%A8%E7%94%9A%E8%87%B3%E5%8F%AB%E8%87%AA%E6%AC%BA%E6%AC%BA%E4%BA%BA-chenyang-zhao-rdjoc?utm_source=share&utm_medium=member_ios&utm_campaign=share_via" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/pulse/%E6%B2%A1%E6%9C%89%E5%BA%A6%E9%87%8F%E7%9A%84%E5%8A%AA%E5%8A%9B%E5%8F%AB%E8%87%AA%E6%88%91%E6%84%9F%E5%8A%A8%E7%94%9A%E8%87%B3%E5%8F%AB%E8%87%AA%E6%AC%BA%E6%AC%BA%E4%BA%BA-chenyang-zhao-rdjoc?utm_source=share&utm_medium=member_ios&utm_campaign=share_via</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Demystifying Evals for AI Agents</span><span class="author-inline">@Puggo</span></div>
+            <div class="item-link"><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">如何创建一个有用skills?</span><span class="author-inline">@YaeZed</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=Mzk4ODY4NzIwNQ%3D%3D&mid=2247484182&idx=1&sn=bcaadae121187613e4607af57f33afd4&chksm=c4bded86fa73f16b0f2a06acf9e8a1d3f6ba80782c873264520bbd5b4d30b4bf8e7521a838c1" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=Mzk4ODY4NzIwNQ%3D%3D&mid=2247484182&idx=1&sn=bcaadae121187613e4607af57f33afd4&chksm=c4bded86fa73f16b0f2a06acf9e8a1d3f6ba80782c873264520bbd5b4d30b4bf8e7521a838c1</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">阮一峰 科技爱好者周刊（第 391 期）：AI 的贫富分化</span><span class="author-inline">@YaeZed</span></div>
+            <div class="item-link"><a href="https://www.ruanyifeng.com/blog/2026/04/weekly-issue-391.html" target="_blank" rel="noopener noreferrer">https://www.ruanyifeng.com/blog/2026/04/weekly-issue-391.html</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">给你的 Claude Code 装上一个超酷的状态栏。</span><span class="author-inline">@YaeZed</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA%3D%3D&mid=2247532971&idx=1&sn=529a78c0e14922b380c6c88e4b62b66f&chksm=f8083343e295974ab91dfa359945e886fe27c2a4bdac5662dcd47bc0f1731824f0b745746f73" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MzUxNjg4NDEzNA%3D%3D&mid=2247532971&idx=1&sn=529a78c0e14922b380c6c88e4b62b66f&chksm=f8083343e295974ab91dfa359945e886fe27c2a4bdac5662dcd47bc0f1731824f0b745746f73</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">【复盘】从一晚上一米工位到3天400w+浏览量的网站，我做了什么</span><span class="author-inline">@YaeZed</span></div>
+            <div class="item-link"><a href="https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_session_id=uuuBCitb6IMfJfDB&h_src=YXBwX3NoYXJl&link_id=444d71c65d58" target="_blank" rel="noopener noreferrer">https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_session_id=uuuBCitb6IMfJfDB&h_src=YXBwX3NoYXJl&link_id=444d71c65d58</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">大佬的开源成长之旅</span><span class="author-inline">@一束未名</span></div>
+            <div class="item-link"><a href="https://tw93.fun/2024-01-12/open.html" target="_blank" rel="noopener noreferrer">https://tw93.fun/2024-01-12/open.html</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">人工智能给我大学四年的本科生活带来的撕裂感</span><span class="author-inline">@望舒</span></div>
+            <div class="item-link"><a href="https://zhuanlan.zhihu.com/p/2028299765637465501?share_code=fmO0aaXmpacc&utm_psn=2029692625746163153" target="_blank" rel="noopener noreferrer">https://zhuanlan.zhihu.com/p/2028299765637465501?share_code=fmO0aaXmpacc&utm_psn=2029692625746163153</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">你以为 AI 在替你干活，其实它在榨干你大脑：一个程序员同时开了4个AI，11点就累瘫了</span><span class="author-inline">@小七</span></div>
+            <div class="item-link"><a href="https://mp.weixin.qq.com/s?__biz=MjM5NDkxMTgyNw%3D%3D&mid=2653085980&idx=1&sn=94d363d130d6ca0d3795ab69b6ffda33&chksm=bc13710460ce649c0d15c7609557b9df30e3f286e4dd25ea70e24453f52cd765ba4e4d7bbe8b" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s?__biz=MjM5NDkxMTgyNw%3D%3D&mid=2653085980&idx=1&sn=94d363d130d6ca0d3795ab69b6ffda33&chksm=bc13710460ce649c0d15c7609557b9df30e3f286e4dd25ea70e24453f52cd765ba4e4d7bbe8b</a></div>
+          </div>
+          
+        </div>
+
+        <div class="topic-head"><span class="topic-bar" style="background:#10b981"></span><h3 class="topic-title">开源项目</h3></div>
+        <div class="group">
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">design.md相关资源聚合仓库</span><span class="author-inline">@A2ayak</span></div>
+            <div class="item-link"><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">https://github.com/VoltAgent/awesome-design-md</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">女娲Skill相关代码项目</span><span class="author-inline">@H</span></div>
+            <div class="item-link"><a href="https://github.com/alchaincyf/nuwa-skill" target="_blank" rel="noopener noreferrer">https://github.com/alchaincyf/nuwa-skill</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">ccg-workflow 代码项目</span><span class="author-inline">@.</span></div>
+            <div class="item-link"><a href="https://github.com/fengshao1227/ccg-workflow" target="_blank" rel="noopener noreferrer">https://github.com/fengshao1227/ccg-workflow</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">OpenCode Docker镜像构建项目</span><span class="author-inline">@.</span></div>
+            <div class="item-link"><a href="https://github.com/zhongruan0522/OpenCode-Docker" target="_blank" rel="noopener noreferrer">https://github.com/zhongruan0522/OpenCode-Docker</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">开源项目opencli</span><span class="author-inline">@。</span></div>
+            <div class="item-link"><a href="https://github.com/jackwener/opencli" target="_blank" rel="noopener noreferrer">https://github.com/jackwener/opencli</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">可在不打开网页版的情况下调用GPT 5.4pro模型</span><span class="author-inline">@Jacob</span></div>
+            <div class="item-link"><a href="https://github.com/steipete/oracle" target="_blank" rel="noopener noreferrer">https://github.com/steipete/oracle</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">skills相关技能项目仓库</span><span class="author-inline">@kalin</span></div>
+            <div class="item-link"><a href="https://github.com/webup/skills-cc" target="_blank" rel="noopener noreferrer">https://github.com/webup/skills-cc</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">自研find-skills工具仓库，聚合skills、MCP资源，优化了评分层，支持用户PR提交新增工具</span><span class="author-inline">@Napstablook</span></div>
+            <div class="item-link"><a href="https://github.com/zgsm-sangfor/costrict-coding-hub" target="_blank" rel="noopener noreferrer">https://github.com/zgsm-sangfor/costrict-coding-hub</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Trellis，倾向客制化的openspec平替项目</span><span class="author-inline">@Napstablook</span></div>
+            <div class="item-link"><a href="https://github.com/mindfold-ai/Trellis" target="_blank" rel="noopener noreferrer">https://github.com/mindfold-ai/Trellis</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">异步并发Plan and Execute AI协作工作流项目，支持自由批注、中途改需求、低diff方案变更和分版本存档</span><span class="author-inline">@李小麦</span></div>
+            <div class="item-link"><a href="https://github.com/micooz/skills" target="_blank" rel="noopener noreferrer">https://github.com/micooz/skills</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">支持Markdown语言的开源语音输入项目</span><span class="author-inline">@滑片P</span></div>
+            <div class="item-link"><a href="https://github.com/yetone/voice-input-src" target="_blank" rel="noopener noreferrer">https://github.com/yetone/voice-input-src</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Claude-Code-Workflow，适配Codex也可使用的Claude Code工作流项目</span><span class="author-inline">@e.</span></div>
+            <div class="item-link"><a href="https://github.com/catlog22/Claude-Code-Workflow" target="_blank" rel="noopener noreferrer">https://github.com/catlog22/Claude-Code-Workflow</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">测试体验较好的机器人项目ZeusHammer-bot</span><span class="author-inline">@e.</span></div>
+            <div class="item-link"><a href="https://github.com/goodie1972/ZeusHammer-bot/" target="_blank" rel="noopener noreferrer">https://github.com/goodie1972/ZeusHammer-bot/</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">适合Coding Agent用户的项目beads，有一定使用门槛</span><span class="author-inline">@e.</span></div>
+            <div class="item-link"><a href="https://github.com/gastownhall/beads" target="_blank" rel="noopener noreferrer">https://github.com/gastownhall/beads</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">waza开源项目</span><span class="author-inline">@Zer_8</span></div>
+            <div class="item-link"><a href="https://github.com/tw93/waza" target="_blank" rel="noopener noreferrer">https://github.com/tw93/waza</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">与claude code/codex联动的桌面小宠物Clyde</span><span class="author-inline">@蜗牛</span></div>
+            <div class="item-link"><a href="https://github.com/QingJ01/Clyde" target="_blank" rel="noopener noreferrer">https://github.com/QingJ01/Clyde</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">毛选skills相关项目Issue</span><span class="author-inline">@蜗牛</span></div>
+            <div class="item-link"><a href="https://github.com/leezythu/maoxuan-skill/issues/3" target="_blank" rel="noopener noreferrer">https://github.com/leezythu/maoxuan-skill/issues/3</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">力扣hot100算法可视化项目</span><span class="author-inline">@YaeZed</span></div>
+            <div class="item-link"><a href="https://github.com/YaeZed/algorithm_visualization" target="_blank" rel="noopener noreferrer">https://github.com/YaeZed/algorithm_visualization</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">基于astro框架的开源CMS，支持自定义插件，带后端，主打前端极致性能，可作为个人网站、博客搭建方案</span><span class="author-inline">@Atticus</span></div>
+            <div class="item-link"><a href="https://github.com/emdash-cms/emdash" target="_blank" rel="noopener noreferrer">https://github.com/emdash-cms/emdash</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">支付宝开源web包管理工具</span><span class="author-inline">@一束未名</span></div>
+            <div class="item-link"><a href="https://github.com/utooland/utoo" target="_blank" rel="noopener noreferrer">https://github.com/utooland/utoo</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Agent Toolkit开源项目</span><span class="author-inline">@一束未名</span></div>
+            <div class="item-link"><a href="https://github.com/badlogic/pi-mono" target="_blank" rel="noopener noreferrer">https://github.com/badlogic/pi-mono</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">AI写小说提示词skill开源项目</span><span class="author-inline">@洧點澜</span></div>
+            <div class="item-link"><a href="https://github.com/wordflowlab/novel-writer-skills/tree/main" target="_blank" rel="noopener noreferrer">https://github.com/wordflowlab/novel-writer-skills/tree/main</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">RTK AI工具项目，用于帮Agent节省token</span><span class="author-inline">@柯芃丞</span></div>
+            <div class="item-link"><a href="https://github.com/rtk-ai/rtk" target="_blank" rel="noopener noreferrer">https://github.com/rtk-ai/rtk</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">实现X书签本地化的超轻CLI工具</span><span class="author-inline">@小七</span></div>
+            <div class="item-link"><a href="https://github.com/afar1/fieldtheory-cli" target="_blank" rel="noopener noreferrer">https://github.com/afar1/fieldtheory-cli</a></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">awesome-persona-skills 开源汇总项目</span><span class="author-inline">@小七</span></div>
+            <div class="item-link"><a href="https://github.com/tmstack/awesome-persona-skills" target="_blank" rel="noopener noreferrer">https://github.com/tmstack/awesome-persona-skills</a></div>
+          </div>
+          
+        </div>
+
+        <div class="topic-head"><span class="topic-bar" style="background:#ef4444"></span><h3 class="topic-title">原创心得</h3></div>
+        <div class="insight-list">
+          
+          <div class="insight-item">
+            <div class="item-title">claude比较拟人一点，grok gemini deepseek都别扭，claude中文表现真的很惊艳</div>
+            <div class="item-author">@kv_chiu</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">幻觉问题，大模型要解决的最大难题</div>
+            <div class="item-author">@浮光</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">mcp的工具列表会占用很多tk，这就是skills一个节省tk的点，按仓库配就是了，按需加载而非全部塞一个里面</div>
+            <div class="item-author">@欲忘我</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">现在多数都是尝试将AI融入现有流程，而AI更偏向颠覆式的，有公司直接大部分AI化，让组织和工作适配AI，而非AI适配组织和工作</div>
+            <div class="item-author">@欲忘我</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">AI是提效工具，不应过度鼓吹AI取代全行业，君子生非异也，善假于物也</div>
+            <div class="item-author">@β</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">感觉不是单纯让 agent 跑得久的问题，更多是怎么把任务拆好然后控制中间执行过程</div>
+            <div class="item-author">@查干湖胖头鱼</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">codex 还是偏人控场景的，完全放飞的话得再套一层系统</div>
+            <div class="item-author">@查干湖胖头鱼</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">大方讨论，跟讨论技术一样，这本身也是社会科学，也是一门技术</div>
+            <div class="item-author">@好好好</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">最怕的就是一直刷，一直不思考同时也不行动</div>
+            <div class="item-author">@H</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">编程效率提高≠业务增长</div>
+            <div class="item-author">@cheems</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">ai能放大决策的影响，你想让脑子轻快，决策完全下放给ai，那结果可能就是会变成只会复制粘贴不懂原理的cv小子；你想学到东西，坚持古法代码、ai辅助编程，那结果可能是出活变慢但是把知识学到脑子里了</div>
+            <div class="item-author">@42</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">让agent长时间工作的方法：给GPT一个csv任务列表，模型有强迫症，会一个个执行完</div>
+            <div class="item-author">@.</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">智谱国内bigmodel的key可以通用zai海外API，可借助zai的算力缓解国内算力不足问题</div>
+            <div class="item-author">@.</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">模型只能用极强的规则去模仿品味</div>
+            <div class="item-author">@Ygrowly</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">harness的出现解决的问题是让agent能够长时间完成任务的拆解、状态的管理、校验和失败的回退，主要还是在大模型应用层面</div>
+            <div class="item-author">@狮狮🦁</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">读研和工作没有哪一条路更好，毕竟谁也没办法预知未来，自己决定，坚定走下去就好</div>
+            <div class="item-author">@凌河｀</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">公司的壁垒：实际开发软件的过程中，隐性的业务相关知识，真实业务的大量经验，存于人脑中，尚未被深度skill 人的壁垒：人本身。如知识的差异，理解能力，逻辑思考能力，使用ai的方式 个人的成长方向：与ai共同进化，知悉ai的能力边界，局限，提升自己的专业能力，专业认知。 做软件变便宜了么？ 写代码便宜了。但写代码前的需求对接，之后的安全稳定交付，持续的价值维系并未变便宜</div>
+            <div class="item-author">@。</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">放松方式总结： 看：慢直播，无意图画面 听：单一氛围音，不懂的外语内容 做：随意涂画，泡脚或洗澡，极简机械动作</div>
+            <div class="item-author">@。</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">设计先行，先把背景、模目标、步骤、风格、验收各个环境都讨论清楚，然后让agent长时间去做，变成后台任务，这样手头可以做确实需要人频繁交互的活，减少注意力切换到消耗</div>
+            <div class="item-author">@kalin</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">科研这部分暂时还有点困难，很多时候实验结果还得自己分析，AI 只能辅助看，毕竟结论要自己形成，才有改进的方向；包括创新点现在的科研智能体要想出来会比较困难</div>
+            <div class="item-author">@kalin</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">比起简单用AI帮你写点代码，搭一套工作流让AI全自动跑起来，人变成审查和定方向，阻力大太多了</div>
+            <div class="item-author">@kalin</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">ai时代下，受局限的不是专业而是想法吧，以前没有ai的时候你有一个好的idea但是却没有技术实现，现在ai就很好解决了这个问题</div>
+            <div class="item-author">@高山仰止</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">目前个人最顺手的AI开发工作流：openspec+cc编排+codex/Gemini编码+每阶段xhigh cx review</div>
+            <div class="item-author">@Napstablook</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">skill批量评分方案：模型读skill生成对应测试用例，设计三臂对照实验（原始组/实装组/误装组），独立沙箱跑任务对比结果，判断skill实用性</div>
+            <div class="item-author">@Napstablook</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">之前一直在讲要把需求拆细提交，太大 agent 吃不下，但是随着模型能力提升，反而应该把更多需求一次性塞进去。</div>
+            <div class="item-author">@李小麦</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">AI 已经能驾驭编程，那程序员就去驾驭 AI，但切不可把会用 Claude Code 当成自己会软件工程。</div>
+            <div class="item-author">@李小麦</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">迫切地获取信息会导致 FOMO，迷失在信息里不见得是个好事，很容易被带偏，失去深度思考能力。</div>
+            <div class="item-author">@李小麦</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">让agent长时间工作的方法：将任务分割成多阶段，阶段完成保存成markdown文件，让新agent接力，重复任务就固定成脚本</div>
+            <div class="item-author">@滑片P</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">Udemy上有两门课我觉得非常牛逼：Joy of react和ultimate react course</div>
+            <div class="item-author">@Ryan Goblin</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">之前看到有实践是：claude出方案 codex执行，要是能融合在一个cli里就好了</div>
+            <div class="item-author">@鲸</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">ccw重大隐患，安装和卸载都会删除原来的agent.md和skill之类的</div>
+            <div class="item-author">@e.</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">碳基生物的强项就在于有超出基于海量训练数据的硅基生物的创新，机器学习真的可以脱离现有数据做到创新吗 我觉得真不一定</div>
+            <div class="item-author">@交響夢</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">人类擅长从稀疏数据集中做出大胆推断并尝试</div>
+            <div class="item-author">@交響夢</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">其实我觉得ai coding节约成本的方法就只有提高输出质量，用尽可能少的token完成尽可能高的成果</div>
+            <div class="item-author">@交響夢</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">在项目根目录使用 AGENTS.md 文件（被动上下文）的效果远好于使用 “Skills”（主动检索工具）</div>
+            <div class="item-author">@Zer_8</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">claudecode就是目前最佳的harness</div>
+            <div class="item-author">@Zer_8</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">之前没有实习的时候越刷越焦虑，现在干起来活以后也没那个劲去刷了，反而感觉还没那么难受了</div>
+            <div class="item-author">@Ace</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">根据不同场景选模型不一定要最好的，成本也重要</div>
+            <div class="item-author">@ó</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">ai时代对工程能力的要求反而更高了</div>
+            <div class="item-author">@Puggo</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">无论是openclaw，还是各种新agent应用的“突破”在很多时候都是对特定use case的cherry pick</div>
+            <div class="item-author">@Puggo</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">刷到一个项目优化的提示词思路，觉得眼前一亮：你作为(竞品)a的高频重度使用者，基于此分析我项目的源代码还有哪些功能可以优化改进。从同类产品学习分析改进方案的思路，挺有启发</div>
+            <div class="item-author">@YaeZed</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">创意和想象力真是ai时代难能可贵的东西</div>
+            <div class="item-author">@YaeZed</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">考核人工智能不应该是短时间的题解吧</div>
+            <div class="item-author">@Kyle.</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">以后准入权和合规成为壁垒了，模型之间技术差距感觉很快就能补上啊</div>
+            <div class="item-author">@huuyii</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">ai时代还在抱着传统前端，再过一俩年肯定失业，不想走全栈就往高级前端去靠</div>
+            <div class="item-author">@嘤嘤嘤salt</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">语言都是相通的，理解就好，公司要你转啥语言你在转，不用纠结语言</div>
+            <div class="item-author">@嘤嘤嘤salt</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">总体来说 AI 相关问题占比非常高，几乎每轮面试大部分时间在 AI 方面。我个人的体感是 组里匹配度\缺人急招 > 面试官印象 > 展现出来的实力。面试能过的话，一方面要有一定基础和实力，还有很大一部分是看运气。</div>
+            <div class="item-author">@望舒</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">还是以人为主，ai为辅，ai还会产生幻觉</div>
+            <div class="item-author">@陈皮话梅糖</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">中国社会的教育已经不算稀缺了，各种教育资源还算丰富，上大学好像不是为了学习到什么，而是为了争那个 教育上升通道，上升通道 依然是稀缺的</div>
+            <div class="item-author">@link</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">在开源逐步吃掉能力层的当下，闭源要守住利润，就必须占住托管层。做Agent产品如果既没有底层模型优势，也没有托管交付、SLA、合规能力，很容易被两头夹击</div>
+            <div class="item-author">@柯芃丞</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">harness在不同领域指代不同：开发agent需要做好harness层约束LLM，用agent完成交付需要项目维度的harness约束agent，claude code的harness设计很好，源码值得学习</div>
+            <div class="item-author">@柯芃丞</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">RTK通过截断日志节省token，实际会导致Agent找不到问题，引发更多轮工具调用，最终省不了多少token反而降低工作质量，非常不推荐使用</div>
+            <div class="item-author">@柯芃丞</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">很多人讨论学历时犯了样本偏差误区：拿少数顶尖低学历者和研究生平均水平比较，用少数例外给自身选择找安慰</div>
+            <div class="item-author">@柯芃丞</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">真正拉开差距的，还是拆问题、给上下文和判断答案质量的能力</div>
+            <div class="item-author">@小七</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">现在的主线任务是：少写 bug、快改 bug、少烧 Token、合理把控工作节奏，还有项目别炸</div>
+            <div class="item-author">@小七</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">考虑harness工程，codex暴露了一系列的hook，可以让codex结合你的repo和工作流，参考网络上的harness的信息进行定制化设计，实现让agent长时间工作</div>
+            <div class="item-author">@N.</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">gpt 5.5 的执行能力明显得到了提升，使用gpt 5.5执行长任务很合适</div>
+            <div class="item-author">@N.</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">gsd使用workstream+phase的方式做完整详细规划再执行，可以用5.3-codex或者其他低价模型实施，降低5.5的使用成本</div>
+            <div class="item-author">@N.</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">get shit down使用体验比superpower要好很多，它的工作流是为cc的agent team设计的，codex的multi agent有一些设计缺陷，需要自己适配</div>
+            <div class="item-author">@N.</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">感觉人在学习的过程也是一个agent loop</div>
+            <div class="item-author">@Chxr.</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">我觉得AI能降低很多试错成本，多少解决了一点冷启动困难问题</div>
+            <div class="item-author">@iniFeng</div>
+          </div>
+          
+        </div>
+      </section>
+
+      <footer class="footer">Copyright © 2026 麦田项目组</footer>
+    </main>
+  </body>
+</html>

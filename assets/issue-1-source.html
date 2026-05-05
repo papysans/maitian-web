@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>麦田精选</title>
+    <style>
+      :root {
+        --bg: #f1f3f7;
+        --text: #1f1f1f;
+        --muted: #8a8a8a;
+        --card: #ffffff;
+        --panel: #f5f6f7;
+        --group: #f1f1f2;
+        --insight: #f7f7f7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "IBM Plex Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .page {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 16px 14px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      @media (min-width: 768px) {
+        .page {
+          max-width: 520px;
+          padding: 20px 18px 24px;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .page {
+          max-width: 580px;
+        }
+      }
+
+      .header {
+        text-align: center;
+        padding: 12px 0;
+        border-radius: 12px;
+      }
+
+      .issue {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .title {
+        margin: 2px 0 0;
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+      }
+
+      .period {
+        margin: 4px 0 0;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        color: var(--muted);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat {
+        border-radius: 14px;
+        padding: 12px;
+      }
+
+      .stat:first-child {
+        background: #f1e6da;
+      }
+
+      .stat:last-child {
+        background: #e9be9e;
+      }
+
+      .stat-label {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        color: #6f5a49;
+      }
+
+      .stat-value {
+        margin: 6px 0 0;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.5px;
+        color: #2b2118;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .card-title {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+      }
+
+      .rank-table {
+        background: var(--panel);
+        border-radius: 10px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .rank-row {
+        position: relative;
+        height: 24px;
+      }
+
+      .rank-track,
+      .rank-progress {
+        position: absolute;
+        left: 20px;
+        top: 1px;
+        height: 22px;
+        border-radius: 8px;
+      }
+
+      .rank-track {
+        right: 4px;
+        width: auto;
+        background: #f5f2ec;
+        overflow: hidden;
+      }
+
+      .rank-progress {
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: var(--rank-width, 70%);
+        max-width: 100%;
+        background: var(--rank-fill, rgba(227, 154, 115, 0.35));
+      }
+
+      .rank-content {
+        position: relative;
+        z-index: 1;
+        height: 24px;
+        display: grid;
+        grid-template-columns: 18px 1fr 40px;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .rank-medal {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .rank-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #0f172a;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .rank-score {
+        text-align: right;
+        font-size: 12px;
+        font-weight: 600;
+        color: #0f172a;
+      }
+
+      .topic-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 8px 0 6px;
+      }
+
+      .topic-bar {
+        width: 4px;
+        height: 12px;
+        border-radius: 2px;
+      }
+
+      .topic-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+
+      .group {
+        background: var(--group);
+        border-radius: 16px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .item-title {
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .item-author {
+        font-size: 10px;
+        color: #8a8a8a;
+      }
+
+      .item-inline {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .item-inline .title-inline {
+        min-width: 0;
+        flex: 0 1 auto;
+        max-width: 100%;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .item-inline .author-inline {
+        color: #6b7280;
+        font-family: "IBM Plex Sans", Inter, sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        background: #e5e7eb;
+        border-radius: 8px;
+        padding: 2px 8px;
+        flex-shrink: 0;
+      }
+
+      .item-link {
+        font-size: 10px;
+        color: #c67a52;
+        letter-spacing: 0.6px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+      }
+
+      .insight-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .insight-item {
+        background: var(--insight);
+        border-radius: 12px;
+        padding: 6px 12px;
+      }
+
+      .insight-item .item-title {
+        font-size: 12px;
+        font-weight: 600;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        line-height: 1.35;
+      }
+
+      .insight-item .item-author {
+        font-size: 12px;
+        color: #64748b;
+        font-weight: 500;
+      }
+
+      .footer {
+        margin-top: 2px;
+        text-align: center;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        color: #a0a0a0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <p class="issue">第 1 期</p>
+        <h1 class="title">麦田精选</h1>
+        <p class="period">2026-01-31 ~ 2026-02-28</p>
+      </header>
+
+      <section class="stats">
+        <article class="stat">
+          <p class="stat-label">总成员 / 活跃成员</p>
+          <p class="stat-value">143 / 116</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label">精彩内容</p>
+          <p class="stat-value">59</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">本期排行</h2>
+        <div class="rank-table">
+          
+          <div class="rank-row" style="--rank-width: 100.0%; --rank-fill: #E39A73FF;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">🥇</span>
+              <span class="rank-name">李小麦</span>
+              <span class="rank-score">99.6</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 98.4%; --rank-fill: #E39A73BF;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">🥈</span>
+              <span class="rank-name">Napstablook</span>
+              <span class="rank-score">94.7</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 98.1%; --rank-fill: #E39A738C;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">🥉</span>
+              <span class="rank-name">cheems</span>
+              <span class="rank-score">93.8</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 97.6%; --rank-fill: #E39A7359;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">4</span>
+              <span class="rank-name">link</span>
+              <span class="rank-score">92.1</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 97.4%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">5</span>
+              <span class="rank-name">洧點澜</span>
+              <span class="rank-score">91.6</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 97.3%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">6</span>
+              <span class="rank-name">.</span>
+              <span class="rank-score">91.2</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 97.2%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">7</span>
+              <span class="rank-name">leo</span>
+              <span class="rank-score">90.8</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 96.9%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">8</span>
+              <span class="rank-name">e.</span>
+              <span class="rank-score">90.0</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 96.9%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">9</span>
+              <span class="rank-name">kv_chiu</span>
+              <span class="rank-score">90.0</span>
+            </div>
+          </div>
+          
+          <div class="rank-row" style="--rank-width: 96.9%; --rank-fill: #E39A7320;">
+            <div class="rank-track">
+              <div class="rank-progress"></div>
+            </div>
+            <div class="rank-content">
+              <span class="rank-medal">10</span>
+              <span class="rank-name">β</span>
+              <span class="rank-score">89.8</span>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">本期看点</h2>
+
+        <div class="topic-head"><span class="topic-bar" style="background:#3b82f6"></span><h3 class="topic-title">公众号文章</h3></div>
+        <div class="group">
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《每位前端同学都值得拥有自己的 Design To Code Agent Workflow》</span><span class="author-inline">@欲忘我</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《【2025年终特辑】当 AI 开始写代码，我们在干什么？》</span><span class="author-inline">@β</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《Claude Code 从 0 到 1 全攻略：MCP / SubAgent / Agent Skill / Hook / 图片 / 上下文处理/ 后台任务》</span><span class="author-inline">@Ming</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《OpenAI Codex 0.105.0：按住空格键，对着终端说话就能写代码》</span><span class="author-inline">@查干湖胖头鱼</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《我们再也回不去了：AI 围城下的技术生态现实》</span><span class="author-inline">@H</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《Axios曝高危漏洞，可致Node.js服务崩溃》</span><span class="author-inline">@cheems</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《OpenClaw + Claude Code 超强教程：一个人就能搭建完整的开发团队！》</span><span class="author-inline">@delolemo</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《科技爱好者周刊#384：为什么软件股下跌》</span><span class="author-inline">@凯心</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《微软 GitHub 集成 Claude 和 Codex AI 编程智能体》</span><span class="author-inline">@...</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《Claude Code 没有秘密！价值 3000 万美金的 400 行代码》</span><span class="author-inline">@kalin</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《分享一下我的技术转型之路从纯前端到 AI 全栈》</span><span class="author-inline">@JShenry</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《从 OpenSpec 到 DevMind：我给 AI 补了个脑子》</span><span class="author-inline">@e.</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《一个 Markdown 文件搞定 issue 分拣、文档更新和 CI 排查：GitHub Agentic Workflows 试用》</span><span class="author-inline">@Kyle.</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《【闪客】名词诈骗！一口气拆穿Skill/MCP/RAG/Agent/OpenClaw底层逻辑》</span><span class="author-inline">@望舒</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《为什么我会感觉vibe coding让程序员越来越浮躁了？》</span><span class="author-inline">@望舒</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《OpenClaw 爆火后，LEONIS 给它泼了一盆冷水》</span><span class="author-inline">@颜竹</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《万字长文：为什么你Vibe Coding出的是一堆屎山，以及如何不再写屎山》</span><span class="author-inline">@颜竹</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《Agent Skill 从使用到原理，一次讲清》</span><span class="author-inline">@颜竹</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《别再谈提效了：AI 时代的开发范式本质变了》</span><span class="author-inline">@小七</span></div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">《九年前，有两个人替我们提前经历了AI焦虑》</span><span class="author-inline">@小七</span></div>
+          </div>
+          
+        </div>
+
+        <div class="topic-head"><span class="topic-bar" style="background:#f59e0b"></span><h3 class="topic-title">精选分享</h3></div>
+        <div class="group">
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">JetBrains2025年AI相关统计报告</span><span class="author-inline">@9527</span></div>
+            <div class="item-link">https://devecosystem-2025.jetbrains.com/cn/artificial-intelligence</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">react-fetching-data 教程</span><span class="author-inline">@leo</span></div>
+            <div class="item-link">https://www.robinwieruch.de/react-fetching-data/</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Build your own RSC Framework</span><span class="author-inline">@leo</span></div>
+            <div class="item-link">https://www.nikhilsnayak.dev/blog/build-your-own-rsc-framework-part-1</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Claude Code 的最佳实践</span><span class="author-inline">@李小麦</span></div>
+            <div class="item-link">https://code.claude.com/docs/zh-CN/best-practices</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">抖音博主分享的AI学习资料</span><span class="author-inline">@洧點澜</span></div>
+            <div class="item-link">https://waytoagi.feishu.cn/wiki/AOS1wfX8ziCU6Pk5S86cFLBgn3c</div>
+          </div>
+          
+        </div>
+
+        <div class="topic-head"><span class="topic-bar" style="background:#10b981"></span><h3 class="topic-title">GitHub 项目</h3></div>
+        <div class="group">
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Google Gemini & AI Studio 全能增强插件</span><span class="author-inline">@β</span></div>
+            <div class="item-link">https://github.com/Nagi-ovo/gemini-voyager?tab=readme-ov-file</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">微信数据分析项目</span><span class="author-inline">@cheems</span></div>
+            <div class="item-link">https://github.com/LifeArchiveProject/WeChatDataAnalysis</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">前端 JS 挑战练习项目</span><span class="author-inline">@何须湫</span></div>
+            <div class="item-link">https://github.com/Sunny-117/js-challenges</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">tambo AI 开源项目仓库</span><span class="author-inline">@leo</span></div>
+            <div class="item-link">https://github.com/tambo-ai/tambo?tab=readme-ov-file</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">自动爬取热点一键发小红书的项目</span><span class="author-inline">@Napstablook</span></div>
+            <div class="item-link">https://github.com/papysans/GlobalInSight</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">通过 Telegram 远程控制 OpenCode TUI</span><span class="author-inline">@Napstablook</span></div>
+            <div class="item-link">https://github.com/papysans/HERMES</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">企业级 LLM 网关</span><span class="author-inline">@Napstablook</span></div>
+            <div class="item-link">https://github.com/mylxsw/llm-gateway</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">NanoBanana学术专供版AI工具</span><span class="author-inline">@Napstablook</span></div>
+            <div class="item-link">https://dwzhu-pku.github.io/PaperBanana/</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">开源 Coding Agent</span><span class="author-inline">@李小麦</span></div>
+            <div class="item-link">https://github.com/anomalyco/opencode</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Claude 记忆相关工具仓库</span><span class="author-inline">@e.</span></div>
+            <div class="item-link">https://github.com/thedotmack/claude-mem</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Compound 工程插件仓库</span><span class="author-inline">@e.</span></div>
+            <div class="item-link">https://github.com/EveryInc/compound-engineering-plugin</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">ClaudeCode 的 Superpowers工具</span><span class="author-inline">@Zer_8</span></div>
+            <div class="item-link">https://github.com/obra/superpowers</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Vercel 推出的 agent-skills工具仓库</span><span class="author-inline">@Zer_8</span></div>
+            <div class="item-link">https://github.com/vercel-labs/agent-skills/tree/main</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">基于推理的 RAG 项目</span><span class="author-inline">@YaeZed</span></div>
+            <div class="item-link">https://github.com/VectifyAI/PageIndex</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">CLI 版网易云音乐客户端</span><span class="author-inline">@一束未名</span></div>
+            <div class="item-link">https://github.com/go-musicfox/go-musicfox</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">bilibili API收集项目</span><span class="author-inline">@洧點澜</span></div>
+            <div class="item-link">https://github.com/melon-444/bilibili-API-collect-fork</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">Antigravity 管理工具</span><span class="author-inline">@洧點澜</span></div>
+            <div class="item-link">https://github.com/lbjlaq/Antigravity-Manager</div>
+          </div>
+          
+          <div class="item">
+            <div class="item-inline"><span class="title-inline">上市公司财报 AI 分析工具</span><span class="author-inline">@iniFeng</span></div>
+            <div class="item-link">https://github.com/jarodise/CNinfo2Notebookllm</div>
+          </div>
+          
+        </div>
+
+        <div class="topic-head"><span class="topic-bar" style="background:#ef4444"></span><h3 class="topic-title">原创心得</h3></div>
+        <div class="insight-list">
+          
+          <div class="insight-item">
+            <div class="item-title">用openai和anthropic最新模型，云端成本和效果都优于本地堆算力</div>
+            <div class="item-author">@kv_chiu</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">国内vue岗位基数仍大，技术深挖比react浅尝更有竞争力</div>
+            <div class="item-author">@欲忘我</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">找一个好用的AI就好，别掉入效率陷阱</div>
+            <div class="item-author">@β</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">小公司基础设施常依赖开源和历史部署，接手时先补齐可维护性</div>
+            <div class="item-author">@β</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">云端部署先跑通，再接入官方支持的 IM 机器人，手动流程更稳妥</div>
+            <div class="item-author">@Ming</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">Typeless 在 CLI 的按住说话交互，本质是输入范式升级，不只是语音工具</div>
+            <div class="item-author">@查干湖胖头鱼</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">RAG 徒增复杂度时，问题通常在相似性与相关性建模没有解决</div>
+            <div class="item-author">@好好好</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">前端只会做管理系统不够，必须补齐工程深度或业务场景能力</div>
+            <div class="item-author">@cheems</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">不要让AI替你做判断，方案选择能力才是人类开发者的核心门槛</div>
+            <div class="item-author">@Blur</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">双非找AI岗时，大厂门槛高，小厂更看实现与落地能力而非八股</div>
+            <div class="item-author">@Napstablook</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">opus开发快、codex更稳，组合使用能平衡效率与可靠性</div>
+            <div class="item-author">@Napstablook</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">非共识思维是AI时代的重要护城河，最终仍回到个人思维方式</div>
+            <div class="item-author">@李小麦</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">提需求是在训练信息整合、结构化与表达，会提需求就是关键能力</div>
+            <div class="item-author">@李小麦</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">前端不补AI应用能力会迅速失去竞争力</div>
+            <div class="item-author">@夜色</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">真正分水岭是把Agent当基础设施设计，前置上下文、记忆、能力封装和触发机制</div>
+            <div class="item-author">@小七</div>
+          </div>
+          
+          <div class="insight-item">
+            <div class="item-title">OpenSpec是工程级长期契约，Kiro spec更偏执行期规划，二者不是同层替代关系</div>
+            <div class="item-author">@小七</div>
+          </div>
+          
+        </div>
+      </section>
+
+      <footer class="footer">Copyright © 2026 麦田项目组</footer>
+    </main>
+  </body>
+</html>

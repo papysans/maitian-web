@@ -1,0 +1,535 @@
+{
+  "id": "issue-2",
+  "number": 2,
+  "issueText": "第 2 期",
+  "title": "麦田精选",
+  "period": "2026-03-01 ~ 2026-03-31",
+  "stats": [
+    {
+      "label": "总成员 / 活跃成员",
+      "value": "89 / 76"
+    },
+    {
+      "label": "精彩内容",
+      "value": "81"
+    }
+  ],
+  "ranks": [
+    {
+      "rank": 1,
+      "medal": "🥇",
+      "name": "Napstablook",
+      "score": "98.7"
+    },
+    {
+      "rank": 2,
+      "medal": "🥈",
+      "name": "李小麦",
+      "score": "98.0"
+    },
+    {
+      "rank": 3,
+      "medal": "🥉",
+      "name": ".",
+      "score": "95.9"
+    },
+    {
+      "rank": 4,
+      "medal": "4",
+      "name": "cheems",
+      "score": "93.8"
+    },
+    {
+      "rank": 5,
+      "medal": "5",
+      "name": "醒醒",
+      "score": "91.8"
+    },
+    {
+      "rank": 6,
+      "medal": "6",
+      "name": "Puggo",
+      "score": "91.1"
+    },
+    {
+      "rank": 7,
+      "medal": "7",
+      "name": "洧點澜",
+      "score": "90.7"
+    },
+    {
+      "rank": 8,
+      "medal": "8",
+      "name": "leo",
+      "score": "89.8"
+    },
+    {
+      "rank": 9,
+      "medal": "9",
+      "name": "滑片P",
+      "score": "89.0"
+    },
+    {
+      "rank": 10,
+      "medal": "10",
+      "name": "一束未名",
+      "score": "88.0"
+    }
+  ],
+  "topics": [
+    {
+      "name": "公众号文章",
+      "color": "#3b82f6",
+      "items": [
+        {
+          "type": "text",
+          "title": "《AI编程实践：从Claude Code实践到团队协作的优化思考｜得物技术》",
+          "author": "@9527",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Claude Code 新增 /btw 功能：让你在 AI 干活时「插嘴」提问》",
+          "author": "@Ming",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《OpenClaw创始人：Vibe Coding已经是贬义词了！Meta软件工程师爆料：硅谷Agentic Engineering五大支柱！要给Agent写代码，而不是写给人！》",
+          "author": "@咩卡咩",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Django 创始人一针见血：AI 让代码不值钱了，但有样东西正在疯狂升值》",
+          "author": "@咩卡咩",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《GLM-5.1已面向所有Coding Plan用户开放》",
+          "author": "@咩卡咩",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《AI编程能力边界探索：基于 Claude Code 的 Spec Coding 项目实战｜得物技术》",
+          "author": "@cheems",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Google 发布首个全模态 Embedding 2 模型，文本图片音视频 PDF 统一到一个向量空间》",
+          "author": "@delolemo",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Skills 详解：拆一个技能，看 Anthropic 和 OpenAI 的思路差异》",
+          "author": "@JShenry",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《万字译文：Anthropic官方发布的Claude Skills构建指南完整版！》",
+          "author": "@JShenry",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《LangChain的DeepAgents子代理实战：复杂任务为什么一定要交给 SubAgent》",
+          "author": "@JShenry",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《模型不是关键，Harness 才是》",
+          "author": "@JShenry",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《1.9万行Claude Code代码引发百人联名“封杀”，Node.js核心成员请愿：项目里应禁止AI辅助开发》",
+          "author": "@高山仰止",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Code Review 将死于 2026 年》",
+          "author": "@李小麦",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《AI编程能力边界探索：基于 Claude Code 的 Spec Coding 项目实战｜得物技术》",
+          "author": "@李小麦",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Plan mode 先行，原型为王：Claude Code 负责人和他的团队怎么写代码》",
+          "author": "@七里香",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Palantir 创始工程师深度分享：FDE 模式是 Agent 时代的 PMF 范式》",
+          "author": "@小七",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Andrej Karpathy最新播客：Token没用完让人焦虑，就像患上「AI精神病」》",
+          "author": "@望舒",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《GPT-5.4！「Agent 原生」大模型来了？》",
+          "author": "@芫荽是香菜呀",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《Vite+ 正式发布！前端 \"大一统\" 时代来了！》",
+          "author": "@芫荽是香菜呀",
+          "url": ""
+        },
+        {
+          "type": "text",
+          "title": "《全体起立！AI 版 Chrome 正式推出！前端开发进入新时代！》",
+          "author": "@芫荽是香菜呀",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "name": "精选分享",
+      "color": "#f59e0b",
+      "items": [
+        {
+          "type": "link",
+          "title": "Levels of Agentic Engineering",
+          "author": "@A2ayak",
+          "url": "https://www.bassimeledath.com/blog/levels-of-agentic-engineering"
+        },
+        {
+          "type": "link",
+          "title": "科技爱好者周刊：关于对未来如何招聘程序员的看法",
+          "author": "@H",
+          "url": "https://www.ruanyifeng.com/blog/2026/03/weekly-issue-389.html"
+        },
+        {
+          "type": "link",
+          "title": "AI互撕后code review表现会更好？Claude、Gemini、Codex、Qwen、MiniMax 最新模型测评",
+          "author": "@42",
+          "url": "https://mp.weixin.qq.com/s/nrMrQ8kqoZXawMrPJg0d6Q"
+        },
+        {
+          "type": "link",
+          "title": "如何从头开始重造 React",
+          "author": "@leo",
+          "url": "https://www.joesluis.com/blog/building-react-from-scratch"
+        },
+        {
+          "type": "link",
+          "title": "APIFOX供应链攻击分析",
+          "author": "@leo",
+          "url": "https://rce.moe/2026/03/25/apifox-supply-chain-attack-analysis/"
+        },
+        {
+          "type": "link",
+          "title": "openclaw加飞书搭建手把手教程",
+          "author": "@seasyec",
+          "url": "https://juejin.cn/post/7609481369001492499?share_token=9b8632b8-65a7-49f5-a4a9-5f8a0d92375b"
+        },
+        {
+          "type": "link",
+          "title": "如何使用open claw 实现【每日 08:00 科技新闻快报】 自动化与工程化",
+          "author": "@seasyec",
+          "url": "https://linux.do/t/topic/1636016"
+        },
+        {
+          "type": "link",
+          "title": "从0到1打造一个类似claude code 的agent",
+          "author": "@Kyle.",
+          "url": "https://learn.shareai.run/"
+        },
+        {
+          "type": "link",
+          "title": "2026 企业级AI编程实践手册",
+          "author": "@小七",
+          "url": "https://lcnziv86vkx6.feishu.cn/wiki/XZOSwI51wi5a5okxCF4cAxHSnBh"
+        },
+        {
+          "type": "link",
+          "title": "一份关于 AI 编程的简明行为指南",
+          "author": "@小七",
+          "url": "https://www.piglei.com/articles/a-simple-ai-coding-guide-for-engineers/"
+        },
+        {
+          "type": "link",
+          "title": "Designing Delightful Frontends with GPT-5",
+          "author": "@N.",
+          "url": "https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4"
+        },
+        {
+          "type": "link",
+          "title": "Reverse Engineering Claude Generative UI",
+          "author": "@Chxr.",
+          "url": "https://michaellivs.com/blog/reverse-engineering-claude-generative-ui/"
+        },
+        {
+          "type": "link",
+          "title": "你不知道的 Agent：原理、架构与工程实践",
+          "author": "@Chxr.",
+          "url": "https://x.com/i/status/2034627967926825175"
+        }
+      ]
+    },
+    {
+      "name": "GitHub 项目",
+      "color": "#10b981",
+      "items": [
+        {
+          "type": "link",
+          "title": "CI中给Turborepo使用的自定义缓存Action",
+          "author": "@桀",
+          "url": "https://github.com/rharkor/caching-for-turbo"
+        },
+        {
+          "type": "link",
+          "title": "用React编写视频的开源项目",
+          "author": "@H",
+          "url": "https://github.com/remotion-dev/remotion"
+        },
+        {
+          "type": "link",
+          "title": "SkillShare：Skills统一管理映射神器，打通多AI编程工具的技能同步，降低多工具维护成本，支持单一source多target映射更新",
+          "author": "@42",
+          "url": "https://github.com/runkids/skillshare"
+        },
+        {
+          "type": "link",
+          "title": "一套可复用的AI编程协作规则框架，通过8个Skill定义AI辅助软件开发的完整生命周期协议",
+          "author": "@42",
+          "url": "https://github.com/Almost42/oh-my-skills/tree/main#"
+        },
+        {
+          "type": "link",
+          "title": "沉淀团队人员流动后开发经验的工具，将人员积累的经验转化为可留存的Skill，解决交接不全、经验流失问题",
+          "author": "@42",
+          "url": "https://github.com/titanwings/colleague-skill"
+        },
+        {
+          "type": "link",
+          "title": "vercel-labs 的技能查找相关项目",
+          "author": "@leo",
+          "url": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md"
+        },
+        {
+          "type": "link",
+          "title": "opencode开源项目相关issue",
+          "author": "@假装有名字",
+          "url": "https://github.com/anomalyco/opencode/issues"
+        },
+        {
+          "type": "link",
+          "title": "作者自用的AI相关工具与项目合集",
+          "author": "@.",
+          "url": "https://github.com/zhongruan0522/Antihub-ALL"
+        },
+        {
+          "type": "link",
+          "title": "Claude Code学习项目",
+          "author": "@ygrowly",
+          "url": "https://github.com/shareAI-lab/learn-claude-code/blob/main/README-zh.md"
+        },
+        {
+          "type": "link",
+          "title": "costrict-coding-hub：skills/mcp/prompt/rule聚合项目，支持直接通过聚合源安装使用",
+          "author": "@Napstablook",
+          "url": "https://github.com/zgsm-sangfor/costrict-coding-hub.git"
+        },
+        {
+          "type": "link",
+          "title": "AIInSight：重构后的个人AI项目，往skills driven方向靠拢，拥抱宿主端大模型",
+          "author": "@Napstablook",
+          "url": "https://github.com/papysans/AIInSight"
+        },
+        {
+          "type": "link",
+          "title": "Learn Claude Code，该仓库关于Agent的论述很精彩",
+          "author": "@Puggo",
+          "url": "https://github.com/shareAI-lab/learn-claude-code"
+        },
+        {
+          "type": "link",
+          "title": "agency-agents 中文版，更适合中国用户的AI agent项目",
+          "author": "@YaeZed",
+          "url": "https://github.com/jnMetaCode/agency-agents-zh?tab=readme-ov-file"
+        },
+        {
+          "type": "link",
+          "title": "提供RAG流程可视化展示的开源项目",
+          "author": "@YaeZed",
+          "url": "https://github.com/xuchenxing/RAG-visualizer"
+        },
+        {
+          "type": "link",
+          "title": "聚合AI CLI的一个工具",
+          "author": "@一束未名",
+          "url": "https://github.com/batrachianai/toad"
+        },
+        {
+          "type": "link",
+          "title": "claude-code公开代码项目",
+          "author": "@huuyii",
+          "url": "https://github.com/codydeny/claude-code"
+        },
+        {
+          "type": "link",
+          "title": "三省六部AI项目",
+          "author": "@望舒",
+          "url": "https://github.com/cft0808/edict"
+        }
+      ]
+    },
+    {
+      "name": "原创心得",
+      "color": "#ef4444",
+      "items": [
+        {
+          "type": "insight",
+          "title": "ai能帮人出活，但吸收知识还得人",
+          "author": "@kv_chiu",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "大部分文档没有轻重缓急，一股脑把全部内容都列出来，带着目的去查还好，但是用来入门简直就是灾难",
+          "author": "@9527",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "找个靠谱点的八股汇总，看一遍理解一遍，最后用自己的话讲一遍，就这样循环到不用看也能自己用自己的话讲出来就好了。让面试官跟着你的节奏来，前边埋钩子，后边就有话可说了",
+          "author": "@9527",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "技术是杠杆，但杠杆需要一个支点，那个支点叫做需求，业务优先于技术",
+          "author": "@莫",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "现在能不被替换的就是，设计，工程思维了，当AI的领导",
+          "author": "@欲忘我",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "ai编程,我感觉你就把想做的告诉ai,后面你发现ai幻觉严重,然后你就会学规范编程之类...说实话我现在感觉打铁还需自身硬",
+          "author": "@β",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "学生学编程可只写核心逻辑，让AI补边缘逻辑，选对应方向做小项目入门，不用太难",
+          "author": "@β",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "感觉最能提升自己的方法，就是精做项目，遇到的问题就去查想怎么解决",
+          "author": "@H",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "做AI项目你首先肯定要用plan把规划给做好吧，不可能上来就直接开干的",
+          "author": "@cheems",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "现阶段智能体如果要写出好 code，还是非常需要人工随时插入把握方向",
+          "author": "@Puggo",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "程序员有PM思维很重要，业务需求＞技术实现，一开始定好需求能避免后期重构",
+          "author": "@Napstablook",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "作为初学者最悲剧的是，刚学完踩离合，才发现已经是自动挡时代了。花几个月时间去和 ai 比编码能力，不如在实际场景中填补自己的空白，训练自己的判断力。",
+          "author": "@李小麦",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "我又复盘了最近的 coding 实践，发现真正让我焦虑的点在于我没有把 token 高效利用起来，短循环小工作会导致注意力被频繁打断，浪费token在琐碎修bug上，要减少 human in the loop 的次数",
+          "author": "@李小麦",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "cc+openspec这套sdd很难落地，不去修改代码纯文档驱动，一个小改动点说半天，干着干着又变成了vibe coding，公司要求纯sdd落地难度很大",
+          "author": "@haifeng",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "定制化claw是趋势，但是盲目OpenClaw是不太行的，自定义才是这类的归属",
+          "author": "@.",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "现在关键不是开发，变成review了",
+          "author": "@ygrowly",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "知识付费没消失，只是被 AI 重构了。以前卖的是信息差和课程，现在更值钱的是工具订阅、环境搭建、工作流落地，以及把 AI 真正用进业务的判断力和执行力。AI 不是消灭了知识付费，它消灭的是低密度、可替代的知识付费。",
+          "author": "@小七",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "vibe coding 解决写代码问题，而AI工程实践 解决系统设计问题。",
+          "author": "@小七",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "不是所有事情都要等你准备好了再去做的，大多数都是硬上",
+          "author": "@苒茶 🌱",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "现阶段人工CR的意义在于上线前测试出问题了，人工知道指挥AI改哪部分的问题",
+          "author": "@e.",
+          "url": ""
+        },
+        {
+          "type": "insight",
+          "title": "不要用ai去写自己不知道的东西，太危险了，完全不懂的东西你压根也进行不了正确的code review",
+          "author": "@交響夢",
+          "url": ""
+        }
+      ]
+    }
+  ],
+  "image": "assets/issue-2.png",
+  "sourceHtml": "assets/issue-2-source.html",
+  "itemCount": 71,
+  "topicCount": 4
+}
