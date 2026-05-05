@@ -1,0 +1,10 @@
+name = "maitian-web"
+compatibility_date = "2026-05-05"
+
+[site]
+bucket = "."
+
+[headers]
+"/*" = { X-Content-Type-Options = "nosniff" }
+"/data/*" = { Cache-Control = "public, max-age=3600" }
+"/assets/*" = { Cache-Control = "public, max-age=86400" }
