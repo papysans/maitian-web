@@ -4,3 +4,7 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+# session artifacts
+.playwright-mcp/
+audit-*.png

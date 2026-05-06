@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="麦田精选往期内容归档：排行、看点、链接与原创心得。" />
+  <meta name="theme-color" content="#f6f1e8" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="麦田精选 · 往期归档" />
+  <meta property="og:description" content="把每期精选从单张长图沉淀成可搜索、可筛选的归档站。" />
+  <meta property="og:image" content="assets/issue-3.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E" />
   <title>麦田精选 · 往期归档</title>
   <style>
     :root {
@@ -32,7 +39,7 @@
         radial-gradient(circle at 82% 2%, rgba(124,58,237,.13), transparent 32rem),
         linear-gradient(180deg, var(--bg-2), var(--bg));
     }
-    a { color: inherit; }
+    a { color: inherit; text-decoration: none; }
     .shell { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
     .hero { padding: 56px 0 30px; }
     .eyebrow {
@@ -70,14 +77,20 @@
       border-radius: 999px; padding: 14px 18px; font: inherit; outline: none;
     }
     .search:focus { box-shadow: 0 0 0 4px rgba(217,119,6,.13); }
-    .tabs, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch; max-width: 100%; padding: 2px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab, .chip {
       border: 1px solid var(--line); background: rgba(255,255,255,.66); color: var(--muted);
       border-radius: 999px; padding: 10px 13px; cursor: pointer; font-weight: 700; white-space: nowrap;
+      flex-shrink: 0;
     }
     .tab.active, .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
     .layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; padding: 26px 0 60px; align-items: start; }
-    .sidebar { position: sticky; top: 92px; display: grid; gap: 16px; }
+    .sidebar { display: grid; gap: 16px; }
     .panel, .issue-card, .item-card {
       background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
       box-shadow: 0 18px 50px rgba(86,48,18,.08); backdrop-filter: blur(18px);
@@ -93,7 +106,13 @@
     .rank-list { display: grid; gap: 8px; margin-top: 14px; }
     .rank { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: 16px; background: rgba(255,255,255,.62); border: 1px solid rgba(80,49,30,.09); }
     .rank .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rank .medal { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; font-size: 18px; }
+    .rank .medal.num { width: 28px; height: 28px; border-radius: 999px; background: rgba(217,119,6,.12); color: var(--muted); font-size: 13px; font-weight: 800; }
     .score { color: var(--brand); font-weight: 900; }
+    .skeleton { background: linear-gradient(90deg, rgba(0,0,0,.04), rgba(0,0,0,.08), rgba(0,0,0,.04)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 8px; }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    .skeleton-line { height: 14px; margin: 8px 0; }
+    .error-banner { padding: 18px; border-radius: var(--radius); border: 1px solid rgba(190, 30, 30, .25); background: rgba(255, 235, 235, .85); color: #7a1a1a; font-weight: 700; }
     .preview { overflow: hidden; }
     .preview img { width: 100%; display: block; max-height: 520px; object-fit: cover; object-position: top; border-radius: 22px; border: 1px solid var(--line); }
     .source-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
@@ -117,7 +136,8 @@
     footer { color: var(--muted); padding: 34px 0 48px; border-top: 1px solid rgba(80,49,30,.1); }
     @media (max-width: 980px) {
       .hero-grid, .layout { grid-template-columns: 1fr; }
-      .sidebar { position: static; }
+      .sidebar { order: 2; }
+      .content { order: 1; }
       .toolbar-inner { grid-template-columns: 1fr; }
       .item-grid { grid-template-columns: 1fr; }
     }
@@ -196,13 +216,39 @@
     const $ = (id) => document.getElementById(id);
     const norm = (s) => String(s || '').toLowerCase();
 
+    function showSkeleton() {
+      $('topicContainer').innerHTML = `
+        <div class="empty" style="border-style:solid">
+          <div class="skeleton skeleton-line" style="width:40%;margin:0 auto 14px"></div>
+          <div class="skeleton skeleton-line" style="width:80%;margin:0 auto 8px"></div>
+          <div class="skeleton skeleton-line" style="width:60%;margin:0 auto"></div>
+        </div>`;
+    }
+    function showError(err) {
+      $('topicContainer').innerHTML = `<div class="error-banner">数据加载失败：${escapeHtml(err && err.message || String(err))}。请检查网络后刷新页面。</div>`;
+      $('resultCount').textContent = '';
+    }
+
+    async function fetchJson(url) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`${url} ${r.status}`);
+      return r.json();
+    }
+
     async function loadData() {
-      const index = await fetch('data/index.json').then(r => r.json());
-      const results = await Promise.all(index.map(i => fetch(`data/${i.id}.json`).then(r => r.json())));
-      issues = index.map((meta, idx) => results[idx]);
-      state.issueId = issues[issues.length - 1]?.id;
-      initMetrics();
-      render();
+      showSkeleton();
+      try {
+        const index = await fetchJson('data/index.json');
+        const results = await Promise.all(index.map(i => fetchJson(`data/${i.id}.json`)));
+        issues = index.map((meta, idx) => results[idx]);
+        issues.sort((a, b) => (a.number || 0) - (b.number || 0));
+        const latest = issues.reduce((acc, x) => (!acc || (x.number || 0) > (acc.number || 0)) ? x : acc, null);
+        state.issueId = latest?.id;
+        initMetrics();
+        render();
+      } catch (err) {
+        showError(err);
+      }
     }
 
     function allItems() {
@@ -248,16 +294,20 @@
       return [item.title, item.author, item.url, item.topic.name].some(v => norm(v).includes(q));
     }
 
+    function displayHost(url) {
+      try { return new URL(url).hostname.replace(/^www\./, ''); }
+      catch { return url; }
+    }
     function card(item) {
       const isLink = item.url;
       const tag = item.type === 'insight' ? '心得' : (isLink ? '链接' : '条目');
       const inner = `
         <div class="item-top">
           <span class="badge">${tag}</span>
-          <span class="author">${item.author || '匿名'}</span>
+          <span class="author">${escapeHtml(item.author || '匿名')}</span>
         </div>
         <p class="item-title-text">${escapeHtml(item.title)}</p>
-        ${isLink ? `<div class="item-url">${escapeHtml(item.url)}</div>` : ''}
+        ${isLink ? `<div class="item-url">${escapeHtml(displayHost(item.url))}</div>` : ''}
       `;
       if (isLink) return `<a class="item-card" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
       return `<article class="item-card">${inner}</article>`;
@@ -275,7 +325,13 @@
       $('currentIssueTitle').textContent = `${issue.title} · 第 ${issue.number} 期`;
       $('currentIssueMeta').textContent = `${issue.period} · ${issue.itemCount} 条内容 · ${issue.topicCount} 个栏目`;
       $('currentStats').innerHTML = issue.stats.map(s => `<div class="stat"><small>${escapeHtml(s.label)}</small><b>${escapeHtml(s.value)}</b></div>`).join('');
-      $('rankList').innerHTML = issue.ranks.map(r => `<div class="rank"><span>${r.medal}</span><span class="name">${escapeHtml(r.name)}</span><span class="score">${r.score}</span></div>`).join('');
+      $('rankList').innerHTML = issue.ranks.map(r => {
+        const isEmoji = /\p{Extended_Pictographic}/u.test(String(r.medal || ''));
+        const medalHtml = isEmoji
+          ? `<span class="medal">${escapeHtml(r.medal)}</span>`
+          : `<span class="medal num">${escapeHtml(String(r.rank ?? r.medal ?? ''))}</span>`;
+        return `<div class="rank">${medalHtml}<span class="name">${escapeHtml(r.name)}</span><span class="score">${escapeHtml(String(r.score))}</span></div>`;
+      }).join('');
       $('issueImage').src = issue.image;
       $('issueImage').alt = `${issue.title}第${issue.number}期长图`;
       $('imageLink').href = issue.image;
@@ -296,7 +352,11 @@
       $('resultCount').textContent = `${count} 条结果`;
     }
 
-    $('search').addEventListener('input', e => { state.query = e.target.value; render(); });
+    function debounce(fn, ms) {
+      let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+    }
+    const debouncedRender = debounce(() => render(), 180);
+    $('search').addEventListener('input', e => { state.query = e.target.value; debouncedRender(); });
     $('copySummary').addEventListener('click', async () => {
       const text = `麦田精选往期归档：${issues.length} 期，共 ${allItems().length} 条精选，其中 ${allItems().filter(x=>x.type==='insight').length} 条原创心得。`;
       try { await navigator.clipboard.writeText(text); $('copySummary').textContent = '已复制摘要'; }
