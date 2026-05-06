@@ -8,3 +8,8 @@
 # session artifacts
 .playwright-mcp/
 audit-*.png
+
+# tooling / workflow (local only)
+.claude/
+.trellis/
+AGENTS.md
